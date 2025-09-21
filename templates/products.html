@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>product details</title>
+    <style>
+        /* General body styling for a clean look */
+        body {
+            background-color: #f0f4f8; /* Soft, professional background */
+            font-family: Arial, sans-serif;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        /* The main message card */
+        .message-card {
+            text-align: center;
+            padding: 40px 60px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #e74c3c; /* A soft red for "no product details found" */
+            margin-top: 0;
+            font-size: 2em;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: #3498db; /* A friendly blue button */
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="message-card">
+        <h1>No product details are found</h1>
+        <a href="{{url_for('index')}}" class="btn">
+            Go Back
+        </a>
+    </div>
+</body>
+</html>

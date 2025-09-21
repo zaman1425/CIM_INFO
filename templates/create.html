@@ -1,0 +1,154 @@
+<html>
+<head>
+    <title>Customer Information Management</title>
+    <style>
+        body {
+            background-color: #f0f4f8; 
+            font-family: Arial, sans-serif;
+            color: #333333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+        .form-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        form {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        h1 {
+            color: #2c3e50; 
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            color: #2c3e50;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box; 
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .btn-submit {
+            background-color: #3498db; 
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-submit:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: #e74c3c; 
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-secondary:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-link {
+            text-decoration: none;
+        }
+        .btn-cancel {
+            background-color: #95a5a6; 
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-cancel:hover {
+            background-color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Customer Information Management</h1>
+        <form action="{{url_for('add_customer')}}" method="POST" id="customerForm">
+            <div class="form-field">
+                <label for="ID">Customer ID</label>
+                <input type="text" id="ID" name="id" placeholder="Enter the ID">
+            </div>
+            <div class="form-field">
+                <label for="name">Customer Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter the name">
+            </div>
+            <div class="form-field">
+                <label for="age">Customer Age</label>
+                <input type="text" id="age" name="age" placeholder="Enter the age">
+            </div>
+            <div class="form-field">
+                <label for="phone">Customer Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter the phone number">
+            </div>
+            <div class="form-field">
+                <label for="adr">Customer Address</label>
+                <input type="text" id="adr" name="adr" placeholder="Enter the address">
+            </div>
+            <div class="form-buttons">
+                <button type="submit" class="btn btn-submit">Submit</button>
+                <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear Form</button>
+                <a href="{{url_for('index')}}" class="btn-link">
+                    <button type="button" class="btn btn-cancel">Cancel</button>
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function clearForm() {
+            document.getElementById("customerForm").reset();
+        }
+    </script>
+</body>
+</html>

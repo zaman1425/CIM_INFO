@@ -1,0 +1,193 @@
+<html>
+  <head>
+    <title>Customer Information Management</title>
+    <style>
+      body {
+        background-color: #3f51b5; 
+        font-family: Arial, sans-serif;
+        color: #f5f5f5; 
+        margin: 0;
+        padding: 0;
+      }
+      .main-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        color: #f5f5f5;
+        padding: 20px;
+      }
+      form {
+        text-align: center;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+
+      .search-bar {
+        width: 70%;
+        height: 40px;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+
+      form button {
+        height: 40px;
+        padding: 8px 15px;
+        background-color: #ff9800;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      form button:hover {
+        background-color: #f57c00;
+      }
+      .menu {
+        display: flex;
+        justify-content: space-around;
+        background-color: #444;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+
+      .menu a {
+        text-decoration: none;
+      }
+      
+      .menu button {
+        background-color: transparent;
+        color: #fff;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .menu button:hover {
+        background-color: #555;
+      }
+      .circle-button {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1000;
+      }
+      .circle-button button {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: #4caf50;
+        color: white;
+        font-size: 30px;
+        border: none;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+      }
+      .results-container {
+        margin-top: 50px;
+        text-align: center;
+      }
+
+      .results-container h2 {
+        color: #f5f5f5;
+      }
+
+      .results-container p {
+        color: #f5f5f5;
+      }
+      .results-container table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px auto;
+        color: #333;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .results-container th,
+      .results-container td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .results-container th {
+        background-color: #6a85c4;
+        color: #fff;
+        font-weight: bold;
+      }
+      .results-container tbody tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+      .results-container tbody tr:hover {
+        background-color: #e0e0e0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <h1>Customer Information Management</h1>
+      <form action="{{url_for('retrieve')}}" method="POST">
+        <input type="text" name="quick" placeholder="Search by name or ID" class="search-bar" />
+        <button type="submit">Search</button>
+      </form>
+      
+      <div class="menu">
+        <a href="{{url_for('index')}}"><button type="button">Home</button></a>
+        <a href="{{url_for('index')}}"><button type="button">Details</button></a>
+        <a href="{{url_for('products')}}"><button type="button">Products</button></a>
+        <a href="{{url_for('tickets')}}"><button type="button">Tickets</button></a>
+      </div>
+    
+      <div class="results-container">
+          {% if customers %}
+              <h2>Search Results for "{{ query }}"</h2>
+              <p>Found {{ customers|length }} record(s).</p>
+              <table>
+                  <thead>
+                      <tr>
+                          <th>Customer ID</th>
+                          <th>Customer Name</th>
+                          <th>Customer Phone</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      {% for customer in customers %}
+                      <tr>
+                        <td>
+                         <a href="{{url_for('customer_details',cus_id=customer['cus_id'])}}">
+                          {{ customer['cus_id'] }}
+                          </a>
+                          </td>
+                          <td>{{ customer['cus_name'] }}</td>
+                          <td>{{ customer['cus_phone'] }}</td>
+                      </tr>
+                      {% endfor %}
+                  </tbody>
+              </table>
+          {% elif query %}
+              <p>No customer found for "{{ query }}".</p>
+          {% endif %}
+      </div>
+    </div>
+    <div class="circle-button">
+      <a href="{{url_for('createcustomer')}}">
+        <button type="button">+</button>
+      </a>
+    </div>
+  </body>
+</html>

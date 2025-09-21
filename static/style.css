@@ -1,0 +1,204 @@
+/**
+ * =============================================================================
+ * PROJECT: Professional Portfolio Website
+ * AUTHOR:  Jane Doe
+ * DATE:    September 4, 2025
+ * =============================================================================
+ *
+ * This stylesheet is structured using a modular approach to ensure scalability
+ * and maintainability.
+ * 
+ * TABLE OF CONTENTS
+ * 1. Base Styles & Global Utilities
+ * 2. Custom Properties (CSS Variables)
+ * 3. Typography
+ * 4. Layout
+ * 5. Components
+ * 6. Responsive Design (Media Queries)
+ */
+
+/* =============================================================================
+ * 1. Base Styles & Global Utilities
+ *
+ * Includes a CSS reset for cross-browser consistency and global element styles.
+ * ============================================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  line-height: 1.5;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+
+/* Global utility classes */
+.container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--spacing-4);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* =============================================================================
+ * 2. Custom Properties (CSS Variables)
+ *
+ * Centralizes values for colors, fonts, and spacing for easy maintenance.
+ * ============================================================================= */
+:root {
+  /* Colors */
+  --color-primary: #007bff;
+  --color-secondary: #6c757d;
+  --color-background: #ffffff;
+  --color-surface: #f8f9fa;
+  --color-text: #212529;
+  --color-heading: #1a1a1a;
+  --color-link: var(--color-primary);
+
+  /* Fonts */
+  --font-primary: 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: 'Georgia', serif;
+
+  /* Spacing */
+  --spacing-1: 0.5rem;
+  --spacing-2: 1rem;
+  --spacing-3: 1.5rem;
+  --spacing-4: 2rem;
+  --spacing-5: 3rem;
+  
+  /* Layout */
+  --max-width: 1200px;
+}
+
+/* =============================================================================
+ * 3. Typography
+ *
+ * Defines consistent styles for all text elements, improving readability.
+ * ============================================================================= */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-heading);
+  line-height: 1.2;
+  margin-bottom: var(--spacing-2);
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+
+p {
+  margin-bottom: var(--spacing-2);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+a:hover,
+a:focus {
+  color: var(--color-primary); /* Use a darker or lighter shade */
+  text-decoration: underline;
+}
+
+/* =============================================================================
+ * 4. Layout
+ *
+ * Uses modern CSS layout techniques like Flexbox and Grid.
+ * ============================================================================= */
+.flex-group {
+  display: flex;
+  gap: var(--spacing-2);
+  align-items: center;
+}
+
+.grid-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-4);
+  padding: var(--spacing-5) 0;
+}
+
+@media (min-width: 768px) {
+  .grid-section {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+/* =============================================================================
+ * 5. Components
+ *
+ * Styles for reusable UI components like buttons, cards, and forms.
+ * ============================================================================= */
+.btn {
+  display: inline-block;
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 2px solid transparent;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--color-secondary);
+  color: var(--color-background);
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: var(--spacing-3);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* =============================================================================
+ * 6. Responsive Design (Media Queries)
+ *
+ * Adjusts layout and styles for different screen sizes.
+ * ============================================================================= */
+@media (max-width: 767px) {
+  body {
+    font-size: 15px;
+  }
+  .flex-group {
+    flex-direction: column;
+  }
+}
